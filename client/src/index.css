@@ -1,18 +1,5 @@
 @import "tailwindcss";
 
-:root {
-  --sp-black: #121212;
-  --sp-elevated: #181818;
-  --sp-surface: #242424;
-  --sp-border: #282828;
-  --sp-border-hover: #3e3e3e;
-  --sp-text: #ffffff;
-  --sp-subtext: #b3b3b3;
-  --sp-muted: #727272;
-  --sp-green: #1db954;
-  --sp-green-hover: #1ed760;
-}
-
 html,
 body,
 #root {
@@ -22,96 +9,150 @@ body,
 }
 
 html {
-  background-color: var(--sp-black);
+  background: #0b0717 !important;
 }
 
 body {
-  background-color: var(--sp-black);
-  color: var(--sp-text);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  background: radial-gradient(
+    ellipse at 50% -15%,
+    #30205a 0%,
+    #1b1235 28%,
+    #100b20 55%,
+    #080610 100%
+  ) !important;
+  background-attachment: fixed;
+  color: #f7f2ff;
 }
 
 #root {
   min-height: 100vh;
-  background-color: var(--sp-black);
+  background:
+    radial-gradient(
+      ellipse at 50% -10%,
+      rgba(72, 42, 125, 0.42) 0%,
+      rgba(35, 20, 64, 0.28) 30%,
+      rgba(12, 8, 23, 0) 65%
+    ),
+    radial-gradient(
+      ellipse at 0% 65%,
+      rgba(255, 0, 174, 0.13) 0%,
+      rgba(255, 0, 174, 0) 35%
+    ),
+    radial-gradient(
+      ellipse at 100% 65%,
+      rgba(255, 0, 174, 0.12) 0%,
+      rgba(255, 0, 174, 0) 35%
+    ),
+    linear-gradient(135deg, #0d081b 0%, #120b24 35%, #0c0818 70%, #080610 100%) !important;
 }
 
+/* Main dark containers */
 [class*="bg-[#0f0f0f]"],
 [class*="bg-[#111]"],
 [class*="bg-[#121212]"],
 [class*="bg-black"],
 [class*="bg-[#000"] {
-  background-color: transparent;
+  background-color: transparent !important;
 }
 
+/* Search and input areas */
 [class*="bg-[#242424]"] {
-  background-color: var(--sp-surface);
-  border: 1px solid var(--sp-border);
+  background: #181126 !important;
+  border: 1px solid #33204d;
 }
 
+/* Song cards */
 [class*="bg-[#1f1f1f]"] {
-  background-color: var(--sp-elevated);
-  border: 1px solid var(--sp-border);
+  background: linear-gradient(135deg, #171025, #110c1d) !important;
+
+  border: 1px solid #2d1c46;
 }
 
 [class*="bg-[#292929]"]:hover {
-  background-color: var(--sp-border-hover);
+  background: linear-gradient(135deg, #27183b, #1b112b) !important;
 }
 
+/* Inputs */
 input[type="text"] {
-  background-color: var(--sp-surface);
-  color: var(--sp-text);
-  border: 1px solid var(--sp-border);
+  background: #171025 !important;
+  color: #f7f2ff !important;
+  border: 1px solid #382451 !important;
 }
 
 input[type="text"]::placeholder {
-  color: var(--sp-muted);
+  color: #8f82a5;
 }
 
 input[type="text"]:focus {
-  border-color: var(--sp-green);
-  outline: none;
+  border-color: #ff0aaa !important;
+  box-shadow: 0 0 0 2px rgba(255, 10, 170, 0.12);
 }
 
+/* Main accent buttons */
 button.bg-white {
-  background-color: var(--sp-green);
-  color: var(--sp-black);
+  background: linear-gradient(
+    135deg,
+    #ff0aaa 0%,
+    #d414e9 50%,
+    #8b5cf6 100%
+  ) !important;
+
+  color: #ffffff !important;
+
+  box-shadow:
+    0 0 15px rgba(255, 10, 170, 0.22),
+    0 0 30px rgba(139, 92, 246, 0.12);
 }
 
 button.bg-white:hover {
-  background-color: var(--sp-green-hover);
+  background: linear-gradient(
+    135deg,
+    #ff20b6 0%,
+    #e020f0 50%,
+    #9d70ff 100%
+  ) !important;
+
+  box-shadow:
+    0 0 20px rgba(255, 10, 170, 0.35),
+    0 0 35px rgba(139, 92, 246, 0.18);
 }
 
+/* White text */
 [class*="text-white"] {
-  color: var(--sp-text);
+  color: #f7f2ff !important;
 }
 
+/* Secondary text */
 [class*="text-gray-400"] {
-  color: var(--sp-subtext);
+  color: #a99bbd !important;
 }
 
+/* Range sliders */
 input[type="range"] {
-  accent-color: var(--sp-green);
+  accent-color: #ff0aaa;
 }
 
+/* Selection */
 ::selection {
-  background-color: var(--sp-green);
-  color: var(--sp-black);
+  background: #ff0aaa;
+  color: white;
 }
 
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--sp-black);
+  background: #0c0817;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
+  background: #3b2554;
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #404040;
+  background: #8b4fb5;
 }
+

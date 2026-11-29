@@ -1,21 +1,12 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 
 function SongSearch({ songs, setSongs, selectSong, addToQueue }) {
   const apiKey = import.meta.env.VITE_YOUTUBE_API_KEY;
 
   const [query, setQuery] = useState("");
 
-  const searchCache = useRef(new Map());
-
   const searchSongs = async () => {
     if (!query.trim()) {
-      return;
-    }
-
-    const searchQuery = query.trim().toLowerCase();
-
-    if (searchCache.current.has(searchQuery)) {
-      setSongs(searchCache.current.get(searchQuery));
       return;
     }
 
@@ -26,7 +17,6 @@ function SongSearch({ songs, setSongs, selectSong, addToQueue }) {
     const data = await response.json();
 
     if (data.items) {
-      searchCache.current.set(searchQuery, data.items);
       setSongs(data.items);
     }
   };
@@ -45,22 +35,22 @@ function SongSearch({ songs, setSongs, selectSong, addToQueue }) {
           placeholder="Search songs..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full min-w-0 bg-[#242424] border border-[#282828] text-white placeholder-[#727272] px-4 py-3 rounded-xl outline-none focus:border-[#1db954] transition"
+          className="w-full min-w-0 bg-[#242424] text-white px-4 py-3 rounded-lg outline-none focus:ring-2 focus:ring-white"
         />
 
         <button
           type="submit"
-          className="w-full sm:w-auto bg-[#1db954] text-[#121212] px-5 py-3 rounded-xl font-medium hover:bg-[#1ed760] transition"
+          className="w-full sm:w-auto bg-white text-black px-5 py-3 rounded-lg font-medium hover:bg-gray-200 transition"
         >
           Search
         </button>
       </form>
 
-      <div className="mt-6 space-y-2.5">
+      <div className="mt-6 space-y-3">
         {songs.map((song, index) => (
           <div
             key={song.id.videoId || song.etag}
-            className="bg-[#181818] border border-[#282828] p-3 rounded-xl flex items-center gap-4 hover:bg-[#242424] transition"
+            className="bg-[#1f1f1f] p-3 rounded-xl flex items-center gap-4"
           >
             <img
               src={song.snippet.thumbnails.medium.url}
@@ -68,24 +58,20 @@ function SongSearch({ songs, setSongs, selectSong, addToQueue }) {
               className="w-14 h-14 rounded-lg object-cover flex-shrink-0"
             />
 
-            <p className="text-sm font-medium text-white truncate min-w-0">
-              {song.snippet.title}
-            </p>
+            <p className="text-white truncate min-w-0">{song.snippet.title}</p>
             <div className="flex gap-2 ml-auto flex-shrink-0">
               <button
-                type="button"
                 onClick={() => selectSong(song.id.videoId, index)}
-                className="bg-[#1db954] text-[#121212] px-3 py-2 rounded-lg text-xs font-medium hover:bg-[#1ed760] transition"
+                className="bg-white text-black px-3 py-2 rounded-lg"
               >
-                Play
+                ▶
               </button>
 
               <button
-                type="button"
                 onClick={() => addToQueue(song)}
-                className="bg-[#242424] border border-[#282828] text-white px-3 py-2 rounded-lg text-xs font-medium hover:border-[#1db954] transition"
+                className="bg-[#ff2d95] text-white px-3 py-2 rounded-lg"
               >
-                + Queue
+                +
               </button>
             </div>
           </div>
