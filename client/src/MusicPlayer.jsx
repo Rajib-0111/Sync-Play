@@ -1,125 +1,130 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"
 
-function MusicPlayer({ songUrl }) {
+function MusicPlayer({songUrl}) {
+
   const songs = [
     {
       title: "My Song",
-      src: "/music/music.mp3",
+      src: "/music/music.mp3"
     },
     {
       title: "Second Song",
-      src: "/music/music2.mp3",
-    },
-  ];
+      src: "/music/music2.mp3"
+    }
+  ]
 
-  const audioRef = useRef(null);
+  const audioRef = useRef(null)
 
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [isSeeking, setIsSeeking] = useState(false);
-  const [volume, setVolume] = useState(1);
-  const [songIndex, setSongIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [currentTime, setCurrentTime] = useState(0)
+  const [duration, setDuration] = useState(0)
+  const [isSeeking, setIsSeeking] = useState(false)
+  const [volume, setVolume] = useState(1)
+  const [songIndex, setSongIndex] = useState(0)
 
   const playMusic = () => {
-    audioRef.current.play();
-    setIsPlaying(true);
-  };
+    audioRef.current.play()
+    setIsPlaying(true)
+  }
 
   const pauseMusic = () => {
-    audioRef.current.pause();
-    setIsPlaying(false);
-  };
+    audioRef.current.pause()
+    setIsPlaying(false)
+  }
 
   useEffect(() => {
-    const audio = audioRef.current;
+
+    const audio = audioRef.current
 
     const updateTime = () => {
       if (!isSeeking) {
-        setCurrentTime(audio.currentTime);
+        setCurrentTime(audio.currentTime)
       }
-    };
+    }
 
     const loadDuration = () => {
-      setDuration(audio.duration);
-    };
+      setDuration(audio.duration)
+    }
 
-    audio.addEventListener("timeupdate", updateTime);
-    audio.addEventListener("loadedmetadata", loadDuration);
+    audio.addEventListener("timeupdate", updateTime)
+    audio.addEventListener("loadedmetadata", loadDuration)
 
     return () => {
-      audio.removeEventListener("timeupdate", updateTime);
-      audio.removeEventListener("loadedmetadata", loadDuration);
-    };
-  }, [isSeeking]);
+      audio.removeEventListener("timeupdate", updateTime)
+      audio.removeEventListener("loadedmetadata", loadDuration)
+    }
+
+  }, [isSeeking])
 
   useEffect(() => {
-    const audio = audioRef.current;
 
-    audio.load();
+    const audio = audioRef.current
 
-    setCurrentTime(0);
-    setDuration(0);
+    audio.load()
+
+    setCurrentTime(0)
+    setDuration(0)
 
     if (isPlaying) {
-      audio.play();
+      audio.play()
     }
-  }, [songIndex]);
+
+  }, [songIndex])
 
   const formatTime = (time) => {
+
     if (!time || isNaN(time)) {
-      return "0:00";
+      return "0:00"
     }
 
-    const minutes = Math.floor(time / 60);
-    const seconds = Math.floor(time % 60);
+    const minutes = Math.floor(time / 60)
+    const seconds = Math.floor(time % 60)
 
-    return `${minutes}:${seconds.toString().padStart(2, "0")}`;
-  };
+    return `${minutes}:${seconds.toString().padStart(2, "0")}`
+  }
 
   const handleSeek = (e) => {
-    const newTime = Number(e.target.value);
 
-    setCurrentTime(newTime);
+    const newTime = Number(e.target.value)
 
-    audioRef.current.currentTime = newTime;
-  };
+    setCurrentTime(newTime)
+
+    audioRef.current.currentTime = newTime
+  }
 
   const previousSong = () => {
+
     if (songIndex > 0) {
-      setSongIndex(songIndex - 1);
+      setSongIndex(songIndex - 1)
     }
-  };
+  }
 
   const nextSong = () => {
+
     if (songIndex < songs.length - 1) {
-      setSongIndex(songIndex + 1);
+      setSongIndex(songIndex + 1)
     }
-  };
+  }
 
   return (
-    <div className="w-full max-w-md bg-[#181818] border border-[#282828] rounded-2xl p-6 text-white">
-      <div className="flex items-start justify-between gap-3 border-b border-[#282828] pb-4">
-        <div>
-          <p className="text-xs uppercase tracking-[0.18em] text-[#1db954]">
-            Local Player
-          </p>
 
-          <h2 className="text-2xl font-semibold text-white mt-1">
-            {songs[songIndex].title}
-          </h2>
+    <div className="w-full max-w-md bg-[#1f1f1f] rounded-2xl p-6 text-white">
 
-          <p className="text-sm text-[#b3b3b3] mt-1">Playing locally</p>
-        </div>
+      <h2 className="text-2xl font-semibold">
+        🎵 {songs[songIndex].title}
+      </h2>
 
-        <span className="text-xs text-[#b3b3b3] bg-[#242424] border border-[#282828] px-2.5 py-1 rounded-lg">
-          {songIndex + 1} / {songs.length}
-        </span>
-      </div>
+      <p className="text-gray-400 mt-2">
+        Playing locally
+      </p>
 
-      <audio ref={audioRef} src={songUrl} />
+      <audio
+        ref={audioRef}
+        src={songUrl}
+      />
 
-      <div className="mt-7">
+      <div className="mt-8">
+
         <input
           type="range"
           min="0"
@@ -128,20 +133,26 @@ function MusicPlayer({ songUrl }) {
           onMouseDown={() => setIsSeeking(true)}
           onMouseUp={() => setIsSeeking(false)}
           onChange={handleSeek}
-          className="w-full cursor-pointer accent-[#1db954]"
+          className="w-full cursor-pointer"
         />
 
-        <div className="flex justify-between text-xs text-[#b3b3b3] mt-1.5 tabular-nums">
-          <span>{formatTime(currentTime)}</span>
+        <div className="flex justify-between text-sm text-gray-400">
 
-          <span>{formatTime(duration)}</span>
+          <span>
+            {formatTime(currentTime)}
+          </span>
+
+          <span>
+            {formatTime(duration)}
+          </span>
+
         </div>
+
       </div>
 
-      <div className="mt-6 flex items-center gap-3 bg-[#242424] border border-[#282828] rounded-xl px-3.5 py-2.5">
-        <span className="text-xs uppercase tracking-[0.14em] text-[#b3b3b3]">
-          Vol
-        </span>
+      <div className="mt-6 flex items-center gap-3">
+
+        <span>🔊</span>
 
         <input
           type="range"
@@ -150,53 +161,61 @@ function MusicPlayer({ songUrl }) {
           step="0.01"
           value={volume}
           onChange={(e) => {
-            const newVolume = Number(e.target.value);
 
-            setVolume(newVolume);
+            const newVolume = Number(e.target.value)
 
-            audioRef.current.volume = newVolume;
+            setVolume(newVolume)
+
+            audioRef.current.volume = newVolume
+
           }}
-          className="w-full cursor-pointer accent-[#1db954]"
+          className="w-full cursor-pointer"
         />
 
-        <span className="text-xs text-[#b3b3b3] w-9 text-right tabular-nums">
-          {Math.round(volume * 100)}%
-        </span>
       </div>
 
-      <div className="flex justify-center items-center gap-4 mt-7">
+      <div className="flex justify-center items-center gap-4 mt-8">
+
         <button
           onClick={previousSong}
-          className="bg-[#242424] border border-[#282828] text-white px-4 py-3 rounded-xl text-sm font-medium hover:border-[#1db954] transition"
+          className="bg-[#292929] px-4 py-3 rounded-lg hover:bg-[#333333]"
         >
-          Prev
+          ⏮
         </button>
 
         {!isPlaying ? (
+
           <button
             onClick={playMusic}
-            className="bg-[#1db954] text-[#121212] px-6 py-3 rounded-xl text-sm font-medium hover:bg-[#1ed760] transition"
+            className="bg-white text-black px-6 py-3 rounded-lg hover:bg-gray-200"
           >
-            Play
+            ▶ Play
           </button>
+
         ) : (
+
           <button
             onClick={pauseMusic}
-            className="bg-[#1db954] text-[#121212] px-6 py-3 rounded-xl text-sm font-medium hover:bg-[#1ed760] transition"
+            className="bg-white text-black px-6 py-3 rounded-lg hover:bg-gray-200"
           >
-            Pause
+            ⏸ Pause
           </button>
+
         )}
 
         <button
           onClick={nextSong}
-          className="bg-[#242424] border border-[#282828] text-white px-4 py-3 rounded-xl text-sm font-medium hover:border-[#1db954] transition"
+          className="bg-[#292929] px-4 py-3 rounded-lg hover:bg-[#333333]"
         >
-          Next
+          ⏭
         </button>
+
       </div>
+
     </div>
-  );
+
+  )
 }
 
-export default MusicPlayer;
+export default MusicPlayer
+
