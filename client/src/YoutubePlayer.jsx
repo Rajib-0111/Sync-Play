@@ -203,23 +203,25 @@ function YouTubePlayer({
   };
 
   return (
-    <div className="w-full flex flex-col items-center bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
+    <div className="w-full max-w-md flex flex-col items-center bg-[#242424] border border-[#282828] rounded-2xl p-6 text-white">
       <div className="hidden">
         <div id="youtube-player"></div>
       </div>
 
-      <div className="w-65 h-65 flex items-center justify-center">
+      <div className="w-64 h-64 flex items-center justify-center">
         {currentSong && <VinylLoader isPlaying={isPlaying} />}
       </div>
 
-      <div className="mt-6 text-center">
-        <h2 className="text-lg font-semibold">Now Playing</h2>
+      <div className="mt-5 text-center w-full border-t border-[#282828] pt-4">
+        <p className="text-[11px] uppercase tracking-[0.2em] text-[#1db954]">
+          Now Playing
+        </p>
 
-        <p className="text-white text-sm mt-2 truncate w-full max-w-[220px] sm:max-w-[320px] px-2">
+        <p className="text-base font-semibold text-white mt-1.5 truncate w-full max-w-[240px] sm:max-w-[320px] mx-auto px-2">
           {currentSong ? currentSong.snippet.title : "No song selected"}
         </p>
 
-        <p className="text-gray-400 text-xs mt-1">
+        <p className="text-xs text-[#b3b3b3] mt-1 truncate">
           {currentSong ? currentSong.snippet.channelTitle : ""}
         </p>
       </div>
@@ -235,21 +237,23 @@ function YouTubePlayer({
           onTouchStart={() => setIsSeeking(true)}
           onTouchEnd={() => setIsSeeking(false)}
           onChange={handleSeek}
-          className="w-full cursor-pointer"
+          className="w-full cursor-pointer accent-[#1db954]"
         />
 
-        <div className="flex justify-between text-sm text-gray-400">
+        <div className="flex justify-between text-xs text-[#b3b3b3] mt-1 tabular-nums">
           <span>{formatTime(currentTime)}</span>
 
           <span>{formatTime(duration)}</span>
         </div>
       </div>
-      <div className="mt-5 flex items-center gap-3 w-full max-w-[320px]">
+
+      <div className="mt-5 flex items-center gap-3 w-full max-w-[320px] bg-[#181818] border border-[#282828] rounded-xl px-3.5 py-2.5">
         <button
+          type="button"
           onClick={toggleMute}
-          className="text-xl w-8 hover:scale-110 transition"
+          className="text-xs uppercase tracking-[0.14em] text-[#b3b3b3] hover:text-[#1db954] transition"
         >
-          {isMuted ? "🔇" : "🔊"}
+          {isMuted ? "Muted" : "Vol"}
         </button>
 
         <input
@@ -258,34 +262,37 @@ function YouTubePlayer({
           max="100"
           value={isMuted ? 0 : volume}
           onChange={handleVolume}
-          className="flex-1 cursor-pointer"
+          className="flex-1 cursor-pointer accent-[#1db954]"
         />
 
-        <span className="text-sm text-gray-400 w-10 text-right">
+        <span className="text-xs text-[#b3b3b3] w-8 text-right tabular-nums">
           {isMuted ? 0 : volume}
         </span>
       </div>
 
-      <div className="mt-5 flex items-center gap-8">
+      <div className="mt-6 flex items-center gap-4">
         <button
+          type="button"
           onClick={previousTrack}
-          className="text-2xl hover:scale-110 transition"
+          className="bg-[#181818] border border-[#282828] text-white px-4 py-2.5 rounded-xl text-xs font-medium hover:border-[#1db954] transition"
         >
-          ⏮
+          Prev
         </button>
 
         <button
+          type="button"
           onClick={togglePlay}
-          className="bg-white text-black w-14 h-14 rounded-full text-xl hover:bg-gray-200 transition"
+          className="bg-[#1db954] text-[#121212] px-6 py-3 rounded-xl text-sm font-medium hover:bg-[#1ed760] transition"
         >
-          {isPlaying ? "❚❚" : "▶"}
+          {isPlaying ? "Pause" : "Play"}
         </button>
 
         <button
+          type="button"
           onClick={nextTrack}
-          className="text-2xl hover:scale-110 transition"
+          className="bg-[#181818] border border-[#282828] text-white px-4 py-2.5 rounded-xl text-xs font-medium hover:border-[#1db954] transition"
         >
-          ⏭
+          Next
         </button>
       </div>
     </div>
