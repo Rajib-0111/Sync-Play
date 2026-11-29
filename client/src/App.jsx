@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import SongSearch from "./SongSearch";
-import YouTubePlayer from "./YouTubePlayer";
+import YouTubePlayer from "./YoutubePlayer";
 import IP from "./ip";
 
 function App() {
