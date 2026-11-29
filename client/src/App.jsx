@@ -560,81 +560,108 @@ function App() {
       }
     }
   };
+
   return (
-    <div className="min-h-screen text-white px-4 sm:px-6 py-8 sm:py-10 bg-[#09070d] relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-[#7b5cff]/15 blur-[120px] rounded-full" />
-        <div className="absolute top-[35%] -left-40 w-[400px] h-[400px] bg-[#ff2d95]/10 blur-[120px] rounded-full" />
-        <div className="absolute bottom-0 -right-40 w-[450px] h-[450px] bg-[#7b5cff]/10 blur-[120px] rounded-full" />
-      </div>
+    <div className="min-h-screen bg-[#121212] text-white px-4 sm:px-6 py-8 sm:py-10">
       {notification && (
-        <div className="fixed bottom-6 right-4 left-4 sm:left-auto sm:right-6 z-50 sm:max-w-sm bg-[#24102f] border border-[#ff2d95] text-white px-5 py-3 rounded-xl shadow-lg">
+        <div className="fixed bottom-6 right-4 left-4 sm:left-auto sm:right-6 z-50 sm:max-w-sm bg-[#181818] border border-[#1db954]/60 text-white px-4 py-3 rounded-xl">
           {notification}
         </div>
       )}
-      <div className="relative text-center mb-10">
-        <div className="inline-flex items-center gap-2 mb-3">
-          <span className="w-2 h-2 rounded-full bg-[#ff2d95] shadow-[0_0_12px_#ff2d95]" />
-          <span className="text-xs uppercase tracking-[0.3em] text-[#ff2d95]">
-            Listen together
-          </span>
+
+      <header className="max-w-6xl mx-auto mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#282828] pb-6">
+          <div>
+            <div className="inline-flex items-center gap-2 mb-2">
+              <span className="w-2 h-2 rounded-full bg-[#1db954]" />
+              <span className="text-xs uppercase tracking-[0.22em] text-[#b3b3b3]">
+                Listening Session
+              </span>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Sync<span className="text-[#1db954]">Play</span>
+            </h1>
+
+            <p className="mt-1.5 text-sm text-[#b3b3b3]">
+              Shared queue, synced playback, and room chat in one place.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#b3b3b3] bg-[#181818] border border-[#282828] px-3.5 py-2 rounded-xl">
+            <span className="text-white font-medium">
+              {roomId || joinRoomId
+                ? `Room ${(roomId || joinRoomId).toUpperCase()}`
+                : "Solo"}
+            </span>
+            <span className="text-[#535353]">/</span>
+            <span>
+              {roomUsers > 0
+                ? `${roomUsers} ${roomUsers === 1 ? "listener" : "listeners"}`
+                : "Offline"}
+            </span>
+            {hostName && (
+              <>
+                <span className="text-[#535353]">/</span>
+                <span className="text-[#1db954]">Host: {hostName}</span>
+              </>
+            )}
+          </div>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
-          Sync<span className="text-[#ff2d95]">Play</span>
-        </h1>
+        <nav className="mt-6 flex justify-start">
+          <div className="inline-flex items-center gap-1 p-1 bg-[#181818] border border-[#282828] rounded-xl">
+            <button
+              type="button"
+              onClick={() => setActiveTab("room")}
+              className={
+                activeTab === "room"
+                  ? "min-w-[88px] px-4 py-2 rounded-lg text-sm font-medium bg-[#1db954] text-[#121212] transition"
+                  : "min-w-[88px] px-4 py-2 rounded-lg text-sm font-medium text-[#b3b3b3] hover:text-white transition"
+              }
+            >
+              Room
+            </button>
 
-        <p className="mt-3 text-sm sm:text-base text-gray-400">
-          Your music. Your room. In sync.
-        </p>
-      </div>
+            <button
+              type="button"
+              onClick={() => setActiveTab("music")}
+              className={
+                activeTab === "music"
+                  ? "min-w-[88px] px-4 py-2 rounded-lg text-sm font-medium bg-[#1db954] text-[#121212] transition"
+                  : "min-w-[88px] px-4 py-2 rounded-lg text-sm font-medium text-[#b3b3b3] hover:text-white transition"
+              }
+            >
+              Music
+            </button>
 
-      <div className="relative flex justify-center mb-10">
-        <div className="flex items-center gap-1 p-1.5 bg-[#15111d] border border-[#2d2438] rounded-[14px] shadow-[0_0_25px_rgba(123,92,255,0.08)]">
-          <button
-            type="button"
-            onClick={() => setActiveTab("room")}
-            className={
-              activeTab === "room"
-                ? "min-w-[90px] px-5 py-2.5 rounded-[10px] text-sm font-medium bg-[#ff2d95] text-white shadow-[0_0_18px_rgba(255,45,149,0.45)]"
-                : "min-w-[90px] px-5 py-2.5 rounded-[10px] text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-all duration-200"
-            }
-          >
-            Room
-          </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("chat")}
+              className={
+                activeTab === "chat"
+                  ? "min-w-[88px] px-4 py-2 rounded-lg text-sm font-medium bg-[#1db954] text-[#121212] transition"
+                  : "min-w-[88px] px-4 py-2 rounded-lg text-sm font-medium text-[#b3b3b3] hover:text-white transition"
+              }
+            >
+              Chat
+            </button>
+          </div>
+        </nav>
+      </header>
 
-          <button
-            type="button"
-            onClick={() => setActiveTab("music")}
-            className={
-              activeTab === "music"
-                ? "min-w-[90px] px-5 py-2.5 rounded-[10px] text-sm font-medium bg-[#ff2d95] text-white shadow-[0_0_18px_rgba(255,45,149,0.45)]"
-                : "min-w-[90px] px-5 py-2.5 rounded-[10px] text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-all duration-200"
-            }
-          >
-            Music
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab("chat")}
-            className={
-              activeTab === "chat"
-                ? "min-w-[90px] px-5 py-2.5 rounded-[10px] text-sm font-medium bg-[#ff2d95] text-white shadow-[0_0_18px_rgba(255,45,149,0.45)]"
-                : "min-w-[90px] px-5 py-2.5 rounded-[10px] text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-all duration-200"
-            }
-          >
-            Chat
-          </button>
-        </div>
-      </div>
-
-      <div className="max-w-6xl mx-auto">
+      <main className="max-w-6xl mx-auto">
         {activeTab === "room" && (
-          <div className="bg-[#120e19] border border-[#2d2438] rounded-3xl p-5 sm:p-6 mb-8 shadow-[0_0_40px_rgba(123,92,255,0.06)]">
-            <h2 className="text-xl font-semibold mb-5">Room</h2>
+          <section className="bg-[#181818] border border-[#282828] rounded-2xl p-5 sm:p-6 mb-8">
             <div className="mb-6">
-              <label className="block text-sm text-gray-400 mb-2">
+              <h2 className="text-xl font-semibold text-white">Room Setup</h2>
+              <p className="text-sm text-[#b3b3b3] mt-1">
+                Set your name to create a new room or join an active session.
+              </p>
+            </div>
+
+            <div className="mb-6">
+              <label className="block text-xs uppercase tracking-[0.14em] text-[#b3b3b3] mb-2">
                 Your Name
               </label>
 
@@ -643,60 +670,68 @@ function App() {
                 placeholder="Enter your name"
                 value={userName}
                 onChange={(e) => setUserName(e.target.value)}
-                className="w-full bg-[#15121c] border border-[#332b40] text-white px-4 py-3 rounded-xl outline-none focus:border-[#ff2d95] transition"
+                className="w-full bg-[#242424] border border-[#282828] text-white placeholder-[#727272] px-4 py-3 rounded-xl outline-none focus:border-[#1db954] transition"
               />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-[#1f1a2b] border border-[#302745] rounded-2xl p-6">
-                <h3 className="text-lg font-semibold text-white mb-1">
-                  Create a Room
-                </h3>
+              <div className="bg-[#242424] border border-[#282828] rounded-xl p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-1">
+                    Create a Room
+                  </h3>
 
-                <p className="text-sm text-gray-400 mb-5">
-                  Create a room and invite others to listen together.
-                </p>
-                <button
-                  onClick={createRoom}
-                  className="w-full mt-4 bg-white text-black px-5 py-3 rounded-xl font-medium hover:bg-gray-200 transition"
-                >
-                  Create Room
-                </button>
+                  <p className="text-sm text-[#b3b3b3] mb-5">
+                    Generate a room code and invite others to listen in sync.
+                  </p>
+                </div>
 
-                {roomId && (
-                  <div className="bg-[#120e19] border border-[#2d2438] rounded-3xl p-5 sm:p-6 mb-8 shadow-[0_0_40px_rgba(123,92,255,0.06)]">
-                    <p className="text-xs text-gray-400 mb-1">Your Room ID</p>
+                <div>
+                  <button
+                    onClick={createRoom}
+                    className="w-full bg-[#1db954] text-[#121212] px-5 py-3 rounded-xl font-medium hover:bg-[#1ed760] transition"
+                  >
+                    Create Room
+                  </button>
 
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="text-xl font-bold tracking-[0.25em] text-white">
-                        {roomId}
+                  {roomId && (
+                    <div className="mt-5 bg-[#181818] border border-[#282828] rounded-xl p-4">
+                      <p className="text-xs uppercase tracking-[0.14em] text-[#b3b3b3] mb-1">
+                        Your Room ID
                       </p>
 
-                      <button
-                        onClick={() => {
-                          navigator.clipboard.writeText(roomId);
-                          setCopyMessage("Room ID copied!");
-                          setTimeout(() => setCopyMessage(""), 2000);
-                        }}
-                        className="text-sm text-[#ff2d95] hover:text-white transition"
-                      >
-                        Copy
-                      </button>
+                      <div className="flex items-center justify-between gap-3">
+                        <p className="text-xl font-semibold tracking-[0.22em] text-white">
+                          {roomId}
+                        </p>
+
+                        <button
+                          onClick={() => {
+                            navigator.clipboard.writeText(roomId);
+                            setCopyMessage("Room ID copied!");
+                            setTimeout(() => setCopyMessage(""), 2000);
+                          }}
+                          className="text-sm font-medium text-[#1db954] hover:text-[#1ed760] transition"
+                        >
+                          Copy
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
 
-              <div className="bg-[#1f1a2b] border border-[#302745] rounded-2xl p-6">
+              <div className="bg-[#242424] border border-[#282828] rounded-xl p-5 sm:p-6">
                 <h3 className="text-lg font-semibold text-white mb-1">
                   Join a Room
                 </h3>
 
-                <p className="text-sm text-gray-400 mb-5">
-                  Enter a room ID to listen with your friends.
+                <p className="text-sm text-[#b3b3b3] mb-5">
+                  Enter an existing room ID to jump into the current playback
+                  queue.
                 </p>
 
-                <label className="block text-sm text-gray-400 mb-2">
+                <label className="block text-xs uppercase tracking-[0.14em] text-[#b3b3b3] mb-2">
                   Room ID
                 </label>
 
@@ -705,12 +740,12 @@ function App() {
                   placeholder="Enter Room ID"
                   value={joinRoomId}
                   onChange={(e) => setJoinRoomId(e.target.value)}
-                  className="w-full bg-[#15121c] border border-[#332b40] text-white px-4 py-3 rounded-xl outline-none focus:border-[#ff2d95] transition uppercase"
+                  className="w-full bg-[#181818] border border-[#282828] text-white placeholder-[#727272] px-4 py-3 rounded-xl outline-none focus:border-[#1db954] transition uppercase"
                 />
 
                 <button
                   onClick={joinRoom}
-                  className="w-full mt-4 bg-white text-black px-5 py-3 rounded-xl font-medium hover:bg-gray-200 transition"
+                  className="w-full mt-4 bg-[#181818] border border-[#282828] text-white px-5 py-3 rounded-xl font-medium hover:border-[#1db954] transition"
                 >
                   {isJoining ? "Joining..." : "Join Room"}
                 </button>
@@ -718,19 +753,19 @@ function App() {
             </div>
 
             {joinMessage && (
-              <div className="mt-6 bg-[#15121c] border border-[#332b40] rounded-xl px-4 py-3">
-                <p className="text-sm text-gray-300">{joinMessage}</p>
+              <div className="mt-6 bg-[#242424] border border-[#282828] rounded-xl px-4 py-3">
+                <p className="text-sm text-white">{joinMessage}</p>
               </div>
             )}
 
             {roomUserNames.length > 0 && (
-              <div className="mt-6 bg-[#1f1a2b] border border-[#302745] rounded-2xl p-6">
-                <div className="mb-4">
+              <div className="mt-6 bg-[#242424] border border-[#282828] rounded-xl p-5 sm:p-6">
+                <div className="flex items-baseline justify-between mb-4">
                   <h3 className="text-lg font-semibold text-white">
                     People in Room
                   </h3>
 
-                  <p className="text-sm text-gray-400">
+                  <p className="text-xs text-[#b3b3b3]">
                     {roomUsers} {roomUsers === 1 ? "person" : "people"}{" "}
                     connected
                   </p>
@@ -740,13 +775,13 @@ function App() {
                   {roomUserNames.map((name, index) => (
                     <div
                       key={index}
-                      className="flex items-center justify-between bg-[#15121c] border border-[#332b40] px-4 py-3 rounded-xl"
+                      className="flex items-center justify-between bg-[#181818] border border-[#282828] px-4 py-3 rounded-xl"
                     >
                       <span className="text-white font-medium">{name}</span>
 
                       {name === hostName && (
-                        <span className="text-xs font-medium text-[#ff2d95] bg-[#ff2d95]/10 px-3 py-1 rounded-full">
-                          👑 Host
+                        <span className="text-xs font-medium text-[#1db954] bg-[#1db954]/10 border border-[#1db954]/30 px-2.5 py-1 rounded-full">
+                          Host
                         </span>
                       )}
                     </div>
@@ -754,7 +789,7 @@ function App() {
                 </div>
               </div>
             )}
-          </div>
+          </section>
         )}
 
         <div
@@ -762,19 +797,21 @@ function App() {
             activeTab === "music" ? "grid" : "hidden"
           }`}
         >
-          <div className="bg-[#120e19] border border-[#2d2438] rounded-3xl p-5 sm:p-6 shadow-[0_0_40px_rgba(123,92,255,0.06)]">
-            <div className="flex items-center justify-between mb-6">
+          <section className="bg-[#181818] border border-[#282828] rounded-2xl p-5 sm:p-6">
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#282828]">
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-[#ff2d95] mb-1">
-                  Discover
+                <p className="text-xs uppercase tracking-[0.18em] text-[#1db954] mb-1">
+                  Library & Queue
                 </p>
 
-                <h2 className="text-2xl font-semibold">Search Music</h2>
+                <h2 className="text-2xl font-semibold text-white">
+                  Search Music
+                </h2>
               </div>
 
-              <div className="w-10 h-10 rounded-xl bg-[#ff2d95]/10 border border-[#ff2d95]/20 flex items-center justify-center">
-                <span className="text-[#ff2d95]">♫</span>
-              </div>
+              <span className="text-xs text-[#b3b3b3] bg-[#242424] border border-[#282828] px-3 py-1.5 rounded-lg">
+                {queue.length} queued
+              </span>
             </div>
 
             <SongSearch
@@ -784,35 +821,39 @@ function App() {
               selectSong={selectSong}
               addToQueue={addToQueue}
             />
+
             <button
               onClick={generateRecommendations}
-              className="mt-4 w-full flex items-center justify-center gap-2 bg-[#7b5cff]/10 border border-[#7b5cff]/30 text-[#b8aaff] px-4 py-3 rounded-xl font-medium hover:bg-[#7b5cff]/20 hover:border-[#7b5cff]/50 transition"
+              className="mt-4 w-full flex items-center justify-center gap-2 bg-[#242424] border border-[#282828] text-white px-4 py-3 rounded-xl text-sm font-medium hover:border-[#1db954] transition"
             >
-              <span>✦</span>
+              <span className="text-[#1db954]">+</span>
               Generate Recommendations
             </button>
+
             {queue.length > 0 && (
-              <div className="mt-6 bg-[#0e0b14] border border-[#2d2438] rounded-2xl p-4 sm:p-5">
+              <div className="mt-6 bg-[#242424] border border-[#282828] rounded-xl p-4 sm:p-5">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h2 className="text-lg font-semibold">Up Next</h2>
+                    <h2 className="text-base font-semibold text-white">
+                      Up Next
+                    </h2>
 
-                    <p className="text-xs text-gray-500 mt-1">
+                    <p className="text-xs text-[#b3b3b3] mt-0.5">
                       {queue.length} {queue.length === 1 ? "song" : "songs"}{" "}
                       queued
                     </p>
                   </div>
 
-                  <span className="text-xs text-[#ff2d95] bg-[#ff2d95]/10 px-3 py-1.5 rounded-full">
+                  <span className="text-xs text-[#1db954] bg-[#1db954]/10 border border-[#1db954]/30 px-2.5 py-1 rounded-full">
                     Queue
                   </span>
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {queue.map((song, index) => (
                     <div
                       key={`${song.id.videoId}-${index}`}
-                      className="group bg-[#17121f] border border-[#292131] p-3 rounded-xl flex items-center gap-3 hover:border-[#ff2d95]/30 hover:bg-[#1c1525] transition"
+                      className="bg-[#181818] border border-[#282828] p-3 rounded-xl flex items-center gap-3 hover:bg-[#242424] transition"
                     >
                       <img
                         src={song.snippet.thumbnails.default.url}
@@ -821,11 +862,11 @@ function App() {
                       />
 
                       <div className="min-w-0">
-                        <p className="text-sm text-white truncate">
+                        <p className="text-sm text-white font-medium truncate">
                           {song.snippet.title}
                         </p>
 
-                        <p className="text-xs text-gray-500 truncate mt-1">
+                        <p className="text-xs text-[#b3b3b3] truncate mt-0.5">
                           {song.snippet.channelTitle}
                         </p>
                       </div>
@@ -834,9 +875,9 @@ function App() {
                 </div>
               </div>
             )}
-          </div>
+          </section>
 
-          <div className="bg-[#120e19] border border-[#2d2438] rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center shadow-[0_0_50px_rgba(255,45,149,0.06)]">
+          <section className="bg-[#181818] border border-[#282828] rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center">
             <YouTubePlayer
               videoId={videoId}
               nextTrack={nextTrack}
@@ -844,22 +885,22 @@ function App() {
               currentSong={currentSong}
               onPlayPause={handlePlayPause}
             />
-          </div>
+          </section>
         </div>
 
         {activeTab === "chat" && (
-          <div className="bg-[#120e19] border border-[#2d2438] rounded-3xl p-5 sm:p-6 shadow-[0_0_40px_rgba(123,92,255,0.06)]">
-            <h2 className="text-xl font-semibold mb-5">Chat</h2>
+          <section className="bg-[#181818] border border-[#282828] rounded-2xl p-5 sm:p-6">
+            <h2 className="text-xl font-semibold text-white mb-5">Room Chat</h2>
 
             {roomUsers <= 1 ? (
-              <p className="text-gray-400">
+              <p className="text-sm text-[#b3b3b3]">
                 Chat will be available when someone joins the room.
               </p>
             ) : (
               <div>
-                <div className="bg-[#121212] rounded-xl p-4 h-80 overflow-y-auto space-y-3">
+                <div className="bg-[#242424] border border-[#282828] rounded-xl p-4 h-80 overflow-y-auto space-y-3">
                   {messages.length === 0 ? (
-                    <p className="text-gray-500 text-center">
+                    <p className="text-sm text-[#b3b3b3] text-center py-8">
                       No messages yet.
                     </p>
                   ) : (
@@ -872,15 +913,15 @@ function App() {
                           className={`flex ${isMe ? "justify-end" : "justify-start"}`}
                         >
                           <div
-                            className={`max-[85%] px-4 py-3 rounded-2xl ${
+                            className={`max-w-[85%] px-4 py-3 rounded-xl border ${
                               isMe
-                                ? "bg-[#ff2d95] text-white rounded-br-md"
-                                : "bg-[#242424] text-white rounded-bl-md"
+                                ? "bg-[#1db954]/15 border-[#1db954]/40 text-white"
+                                : "bg-[#181818] border-[#282828] text-white"
                             }`}
                           >
                             <p
-                              className={`text-xs mb-1 font-semibold ${
-                                isMe ? "text-white" : "text-[#ff2d95]"
+                              className={`text-xs mb-1 font-medium ${
+                                isMe ? "text-[#1db954]" : "text-[#b3b3b3]"
                               }`}
                             >
                               {msg.name}
@@ -906,23 +947,24 @@ function App() {
                         sendChatMessage();
                       }
                     }}
-                    className="flex-1 min-w-0 bg-[#242424] text-white px-4 py-3 rounded-lg outline-none focus:ring-2 focus:ring-white"
+                    className="flex-1 min-w-0 bg-[#242424] border border-[#282828] text-white placeholder-[#727272] px-4 py-3 rounded-xl outline-none focus:border-[#1db954] transition"
                   />
 
                   <button
                     onClick={sendChatMessage}
-                    className="bg-white text-black px-5 py-3 rounded-lg font-medium hover:bg-gray-200 transition"
+                    className="bg-[#1db954] text-[#121212] px-5 py-3 rounded-xl font-medium hover:bg-[#1ed760] transition"
                   >
                     Send
                   </button>
                 </div>
               </div>
             )}
-          </div>
+          </section>
         )}
-      </div>
+      </main>
+
       {copyMessage && (
-        <div className="fixed bottom-6 right-6 bg-[#1f1a2b] border border-[#ff2d95] text-white px-5 py-3 rounded-xl shadow-lg">
+        <div className="fixed bottom-6 right-6 bg-[#181818] border border-[#1db954]/60 text-white px-4 py-3 rounded-xl">
           {copyMessage}
         </div>
       )}
